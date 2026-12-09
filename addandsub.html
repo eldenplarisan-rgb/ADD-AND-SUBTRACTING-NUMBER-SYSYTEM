@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plus &amp; Minus: Adding and Subtracting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fff7e8;
+    --surface: #ffffff;
+    --ink: #23204a;
+    --muted: #6b6790;
+    --line: #eadfcb;
+    --add: #0fa67a;
+    --sub: #ef4d5f;
+    --sun: #ffc23d;
+    --sun-ink: #3d2b00;
+    --shadow: 0 12px 30px rgba(35, 32, 74, 0.10);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1940;
+      --surface: #262357;
+      --ink: #f5f2ff;
+      --muted: #b9b4e0;
+      --line: #3a3674;
+      --add: #3fd9a6;
+      --sub: #ff7b88;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1b1940;
+    --surface: #262357;
+    --ink: #f5f2ff;
+    --muted: #b9b4e0;
+    --line: #3a3674;
+    --add: #3fd9a6;
+    --sub: #ff7b88;
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Baloo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 5vw;
+    padding-top: calc(14px + env(safe-area-inset-top, 0px));
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: 0.01em; text-decoration: none; color: var(--ink); }
+  .logo span { color: var(--add); }
+  .logo em { color: var(--sub); font-style: normal; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+  }
+  nav a:hover { background: var(--line); }
+
+  main { max-width: 1040px; margin: 0 auto; padding: 0 5vw 80px; }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px 0 40px;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    line-height: 1;
+    margin: 0 0 16px;
+    font-weight: 800;
+  }
+  .hero p { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
+  .equation-hero {
+    background: var(--surface);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 28px;
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+  }
+  .equation-hero .add { color: var(--add); }
+  .equation-hero .sub { color: var(--sub); }
+  .equation-hero small { display: block; font-size: 1rem; font-weight: 500; color: var(--muted); margin-top: 8px; }
+
+  .btn {
+    font: inherit;
+    font-weight: 800;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 20px;
+    cursor: pointer;
+    background: var(--sun);
+    color: var(--sun-ink);
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn.add { background: var(--add); color: #fff; }
+  .btn.sub { background: var(--sub); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  /* Sections */
+  section { margin-top: 56px; }
+  section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 6px; font-weight: 800; }
+  section > p.lead { color: var(--muted); margin: 0 0 22px; font-size: 1.1rem; }
+  .card {
+    background: var(--surface);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    padding: clamp(20px, 4vw, 32px);
+  }
+
+  /* Counter */
+  .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .readout { font-size: clamp(4rem, 12vw, 6.5rem); font-weight: 800; line-height: 1; text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
+  .note { text-align: center; color: var(--muted); min-height: 1.5em; margin: 0; }
+  .dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    min-height: 130px;
+    align-content: center;
+    padding: 10px;
+    border: 2px dashed var(--line);
+    border-radius: 18px;
+  }
+  .dot {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.08);
+    animation: pop 0.25s ease-out;
+  }
+  @keyframes pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  .amount { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 18px; color: var(--muted); font-weight: 700; }
+  .chip {
+    font: inherit; font-weight: 700;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 4px 14px;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  /* Number line */
+  .line-tiles {
+    display: grid;
+    grid-template-columns: repeat(11, 1fr);
+    gap: 8px;
+  }
+  .tile {
+    font: inherit; font-weight: 800; font-size: 1.05rem;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    border: 2px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+  }
+  .tile:hover { border-color: var(--ink); }
+  .tile.path { background: color-mix(in srgb, var(--sun) 35%, transparent); }
+  .tile.start { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .tile.target { background: var(--add); color: #fff; border-color: var(--add); }
+  .line-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 22px; }
+  .line-controls .group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .result { margin-top: 18px; font-size: 1.4rem; font-weight: 800; min-height: 2em; text-align: center; }
+
+  /* Practice */
+  .question { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800; text-align: center; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
+  .answer-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  input[type="number"] {
+    font: inherit; font-size: 1.6rem; font-weight: 800;
+    width: 150px; text-align: center;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 2px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  input[type="number"]:focus { border-color: var(--ink); outline: none; }
+  .feedback { min-height: 1.6em; text-align: center; font-weight: 800; font-size: 1.2rem; margin-top: 14px; }
+  .feedback.good { color: var(--add); }
+  .feedback.bad { color: var(--sub); }
+  .score-bar { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+
+  footer { margin-top: 64px; color: var(--muted); text-align: center; font-size: 0.95rem; }
+
+  @media (max-width: 760px) {
+    .hero, .counter-grid { grid-template-columns: 1fr; }
+    .line-tiles { grid-template-columns: repeat(6, 1fr); }
+    nav a { padding: 4px 8px; font-size: 0.95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="logo" href="#top">Plus <em>&amp;</em> <span>Minus</span></a>
+  <nav>
+    <a href="#counter">Counter</a>
+    <a href="#line">Number line</a>
+    <a href="#practice">Practice</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div>
+      <h1>Add it.<br>Take it away.</h1>
+      <p>Build numbers one dot at a time, hop along the number line, then test yourself. Every move shows the math behind it.</p>
+      <a class="btn" href="#counter">Start counting</a>
+    </div>
+    <div class="equation-hero" aria-live="polite">
+      <div id="hero-eq"><span class="add">7</span> + <span class="add">3</span> = <span>10</span></div>
+      <small>Adding moves you up. Subtracting moves you down.</small>
+    </div>
+  </div>
+
+  <section id="counter" aria-labelledby="counter-title">
+    <h2 id="counter-title">Dot counter</h2>
+    <p class="lead">Press the buttons to add or take away dots. Watch the total change.</p>
+    <div class="card">
+      <div class="counter-grid">
+        <div>
+          <div class="readout" id="count" aria-live="polite">5</div>
+          <p class="note" id="count-note"></p>
+          <div class="controls">
+            <button class="btn add" id="add-btn">+ Add</button>
+            <button class="btn sub" id="sub-btn">&minus; Take away</button>
+            <button class="btn ghost" id="reset-btn">Reset</button>
+          </div>
+          <div class="amount" role="group" aria-label="Amount to change by">
+            Change by:
+            <button class="chip" data-amt="1" aria-pressed="true">1</button>
+            <button class="chip" data-amt="2" aria-pressed="false">2</button>
+            <button class="chip" data-amt="5" aria-pressed="false">5</button>
+            <button class="chip" data-amt="10" aria-pressed="false">10</button>
+          </div>
+        </div>
+        <div>
+          <div class="dots" id="dots" aria-label="Dots showing the current number"></div>
+          <p class="note" id="last-move" style="margin-top:14px"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="line" aria-labelledby="line-title">
+    <h2 id="line-title">Number line</h2>
+    <p class="lead">Tap a starting number, pick how far to jump, then jump forward or back.</p>
+    <div class="card">
+      <div class="line-tiles" id="tiles" role="group" aria-label="Number line from 0 to 20"></div>
+      <div class="line-controls">
+        <div class="group">
+          <span style="color:var(--muted);font-weight:700">Jump by</span>
+          <button class="chip" data-jump="1" aria-pressed="true">1</button>
+          <button class="chip" data-jump="2" aria-pressed="false">2</button>
+          <button class="chip" data-jump="3" aria-pressed="false">3</button>
+          <button class="chip" data-jump="5" aria-pressed="false">5</button>
+        </div>
+        <div class="group">
+          <button class="btn add" id="jump-plus">+ Jump forward</button>
+          <button class="btn sub" id="jump-minus">&minus; Jump back</button>
+        </div>
+      </div>
+      <div class="result" id="line-result" aria-live="polite">Tap a number to begin.</div>
+    </div>
+  </section>
+
+  <section id="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Practice quiz</h2>
+    <p class="lead">Solve the problem, then press Check or hit Enter.</p>
+    <div class="card">
+      <div class="score-bar">
+        <span>Score: <strong id="score">0</strong> / <strong id="total">0</strong></span>
+        <span id="streak">Streak: 0</span>
+      </div>
+      <div class="question" id="question">?</div>
+      <div class="answer-row">
+        <input type="number" id="answer" inputmode="numeric" aria-label="Your answer">
+        <button class="btn" id="check-btn">Check</button>
+        <button class="btn ghost" id="next-btn">Next</button>
+      </div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <footer>Made for practice. Count, jump, and try again.</footer>
+</main>
+
+<script>
+  const $ = (sel) => document.querySelector(sel);
+
+  /* ===== 1. DOT COUNTER ===== */
+  let count = 5;
+  let amount = 1;
+  const MIN = 0, MAX = 99;
+
+  function renderCounter(lastText) {
+    $('#count').textContent = count;
+
+    const dots = $('#dots');
+    dots.innerHTML = '';
+    const shown = Math.min(count, 60);
+    for (let i = 0; i < shown; i++) {
+      const d = document.createElement('span');
+      d.className = 'dot';
+      dots.appendChild(d);
+    }
+    $('#count-note').textContent = count > 60 ? `Showing 60 of ${count} dots` : '';
+
+    if (lastText) {
+      $('#last-move').textContent = lastText;
+      $('#hero-eq').textContent = lastText;
+    }
+  }
+
+  function change(sign) {
+    const before = count;
+    count = Math.max(MIN, Math.min(MAX, count + sign * amount));
+    const moved = Math.abs(count - before);
+
+    if (moved === 0) {
+      renderCounter(sign > 0 ? 'Already at the top (99).' : 'Already at zero.');
+      return;
+    }
+
+    const text = sign > 0
+      ? `${before} + ${moved} = ${count}`
+      : `${before} \u2212 ${moved} = ${count}`;
+    renderCounter(text);
+  }
+
+  $('#add-btn').addEventListener('click', () => change(1));
+  $('#sub-btn').addEventListener('click', () => change(-1));
+  $('#reset-btn').addEventListener('click', () => {
+    count = 5;
+    renderCounter('Back to 5.');
+  });
+
+  document.querySelectorAll('[data-amt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      amount = Number(btn.dataset.amt);
+      document.querySelectorAll('[data-amt]').forEach(b =>
+        b.setAttribute('aria-pressed', b === btn));
+    });
+  });
+
+  renderCounter('Press a button to start.');
+
+
+  /* ===== 2. NUMBER LINE ===== */
+  const LINE_MAX = 20;
+  let start = null;
+  let jump = 1;
+  const tilesEl = $('#tiles');
+
+  for (let n = 0; n <= LINE_MAX; n++) {
+    const t = document.createElement('button');
+    t.className = 'tile';
+    t.textContent = n;
+    t.setAttribute('aria-label', `Number ${n}`);
+    t.addEventListener('click', () => {
+      start = n;
+      drawLine(null);
+      $('#line-result').textContent = `Starting at ${n}. Choose a jump and direction.`;
+    });
+    tilesEl.appendChild(t);
+  }
+
+  function drawLine(target) {
+    const tiles = tilesEl.querySelectorAll('.tile');
+    tiles.forEach(t => t.classList.remove('start', 'target', 'path'));
+    if (start === null) return;
+
+    tiles[start].classList.add('start');
+    if (target !== null) {
+      const lo = Math.min(start, target);
+      const hi = Math.max(start, target);
+      for (let i = lo + 1; i < hi; i++) tiles[i].classList.add('path');
+      tiles[target].classList.add('target');
+    }
+  }
+
+  function doJump(sign) {
+    if (start === null) {
+      $('#line-result').textContent = 'Tap a starting number first.';
+      return;
+    }
+    const target = start + sign * jump;
+    if (target < 0 || target > LINE_MAX) {
+      drawLine(null);
+      $('#line-result').textContent =
+        `That jump goes off the line (0 to ${LINE_MAX}). Try a smaller jump.`;
+      return;
+    }
+    drawLine(target);
+    $('#line-result').textContent = sign > 0
+      ? `${start} + ${jump} = ${target}`
+      : `${start} \u2212 ${jump} = ${target}`;
+    start = target;
+  }
+
+  $('#jump-plus').addEventListener('click', () => doJump(1));
+  $('#jump-minus').addEventListener('click', () => doJump(-1));
+
+  document.querySelectorAll('[data-jump]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      jump = Number(btn.dataset.jump);
+      document.querySelectorAll('[data-jump]').forEach(b =>
+        b.setAttribute('aria-pressed', b === btn));
+    });
+  });
+
+
+  /* ===== 3. PRACTICE QUIZ ===== */
+  let score = 0, total = 0, streak = 0;
+  let current = null;
+  let answered = false;
+
+  const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+  function newQuestion() {
+    const op = Math.random() < 0.5 ? '+' : '-';
+    let a, b, answer;
+    if (op === '+') {
+      a = rand(0, 10);
+      b = rand(0, 10);
+      answer = a + b;
+    } else {
+      a = rand(0, 20);
+      b = rand(0, a);
+      answer = a - b;
+    }
+    current = { a, b, op, answer };
+    answered = false;
+
+    $('#question').textContent = `${a} ${op === '+' ? '+' : '\u2212'} ${b} = ?`;
+    $('#answer').value = '';
+    $('#answer').focus();
+    $('#feedback').textContent = '';
+    $('#feedback').className = 'feedback';
+  }
+
+  function check() {
+    if (!current || answered) return;
+    const input = $('#answer');
+    if (input.value === '') {
+      $('#feedback').textContent = 'Type an answer first.';
+      $('#feedback').className = 'feedback';
+      return;
+    }
+
+    answered = true;
+    total++;
+    const fb = $('#feedback');
+
+    if (Number(input.value) === current.answer) {
+      score++;
+      streak++;
+      fb.textContent = streak > 1 ? `Correct! ${streak} in a row.` : 'Correct!';
+      fb.className = 'feedback good';
+    } else {
+      streak = 0;
+      const sym = current.op === '+' ? '+' : '\u2212';
+      fb.textContent = `Not quite. ${current.a} ${sym} ${current.b} = ${current.answer}`;
+      fb.className = 'feedback bad';
+    }
+
+    $('#score').textContent = score;
+    $('#total').textContent = total;
+    $('#streak').textContent = `Streak: ${streak}`;
+  }
+
+  $('#check-btn').addEventListener('click', check);
+  $('#next-btn').addEventListener('click', newQuestion);
+  $('#answer').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    if (answered) newQuestion();
+    else check();
+  });
+
+  newQuestion();
+</script>
+</body>
+</html>
