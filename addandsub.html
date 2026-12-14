@@ -23,6 +23,7 @@
     --math-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg stroke-linecap='round'%3E%3Cpath d='M42 26v28M28 40h28' stroke='%230fa67a' stroke-opacity='0.14' stroke-width='11'/%3E%3Cpath d='M168 82v28M154 96h28' stroke='%23ffc23d' stroke-opacity='0.24' stroke-width='11'/%3E%3Cpath d='M92 146v28M78 160h28' stroke='%230fa67a' stroke-opacity='0.12' stroke-width='11'/%3E%3Cpath d='M118 36h28' stroke='%23ef4d5f' stroke-opacity='0.13' stroke-width='11'/%3E%3Cpath d='M36 112h28' stroke='%23ef4d5f' stroke-opacity='0.11' stroke-width='11'/%3E%3Cpath d='M162 184h28' stroke='%23ffc23d' stroke-opacity='0.22' stroke-width='11'/%3E%3C/g%3E%3C/svg%3E");
     color-scheme: light;
   }
+
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #1e2136;
@@ -38,6 +39,7 @@
       color-scheme: dark;
     }
   }
+
   :root[data-theme="dark"] {
     --bg: #1e2136;
     --surface: #272b45;
@@ -51,10 +53,11 @@
     color-scheme: dark;
   }
 
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     margin: 0;
+    background: var(--bg);
     background-color: var(--bg);
     background-image: var(--math-bg);
     background-attachment: fixed;
@@ -66,14 +69,15 @@
   }
   :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
 
-  /* Header */
+  /* Top navigation bar */
   header {
     position: sticky;
     top: 0;
-    z-index: 5;
+    z-index: 40;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 16px;
     padding: 14px 5vw;
     padding-top: calc(14px + env(safe-area-inset-top, 0px));
@@ -83,55 +87,23 @@
     border-bottom: 1px solid var(--line);
   }
   .logo { font-weight: 800; font-size: 1.4rem; letter-spacing: 0.01em; text-decoration: none; color: var(--ink); }
-  .logo span { color: var(--add); }
-  .logo em { color: var(--sub); font-style: normal; }
-  nav { display: flex; gap: 6px; flex-wrap: wrap; }
-  nav a {
-    color: var(--ink);
-    text-decoration: none;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 999px;
-  }
-  nav a:hover { background: var(--line); }
+  .nav-links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-weight: 700; font-size: 0.98rem; }
+  .nav-links a:hover { color: var(--ink); }
 
-  main { max-width: 1040px; margin: 0 auto; padding: 0 5vw 80px; }
-
-  /* Hero */
-  .hero {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 40px;
-    align-items: center;
-    padding: 56px 0 40px;
-  }
-  .hero h1 {
-    font-size: clamp(2.6rem, 6vw, 4.4rem);
-    line-height: 1;
-    margin: 0 0 16px;
-    font-weight: 800;
-  }
-  .hero p { font-size: 1.2rem; color: var(--muted); margin: 0 0 24px; max-width: 34ch; }
-  .equation-hero {
-    background: var(--surface);
-    border-radius: 28px;
-    box-shadow: var(--shadow);
-    padding: 28px;
-    text-align: center;
-    font-size: clamp(2rem, 5vw, 3rem);
-    font-weight: 800;
-  }
-  .equation-hero .add { color: var(--add); }
-  .equation-hero .sub { color: var(--sub); }
-  .equation-hero small { display: block; font-size: 1rem; font-weight: 500; color: var(--muted); margin-top: 8px; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 5vw 64px; }
+  section { margin-top: 48px; }
+  section:first-of-type { margin-top: 12px; }
+  h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); margin: 0 0 6px; font-weight: 800; }
+  .lead { color: var(--muted); margin: 0 0 20px; font-size: 1.05rem; }
 
   .btn {
-    font: inherit;
+    font-family: inherit;
     font-weight: 800;
-    font-size: 1.05rem;
-    border: none;
+    font-size: 1rem;
+    border: 2px solid transparent;
     border-radius: 14px;
-    padding: 12px 20px;
+    padding: 10px 18px;
     cursor: pointer;
     background: var(--sun);
     color: var(--sun-ink);
@@ -141,17 +113,15 @@
   }
   .btn:hover { transform: translateY(-2px); }
   .btn:active { transform: translateY(0); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .btn.ghost:hover { border-color: var(--ink); }
   .btn.add { background: var(--add); color: #fff; }
   .btn.sub { background: var(--sub); color: #fff; }
-  .btn.ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
-  .btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .btn.sm { padding: 6px 12px; font-size: 0.9rem; border-radius: 11px; }
 
-  /* Sections */
-  section { margin-top: 56px; }
-  section h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 6px; font-weight: 800; }
-  section > p.lead { color: var(--muted); margin: 0 0 22px; font-size: 1.1rem; }
   .card {
     background: var(--surface);
+    border: 2px solid var(--line);
     border-radius: 24px;
     box-shadow: var(--shadow);
     padding: clamp(20px, 4vw, 32px);
@@ -159,36 +129,116 @@
     overflow: hidden;
   }
 
-  /* Counter */
-  .counter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-  .readout { font-size: clamp(4rem, 12vw, 6.5rem); font-weight: 800; line-height: 1; text-align: center; margin: 8px 0; font-variant-numeric: tabular-nums; }
-  .note { text-align: center; color: var(--muted); min-height: 1.5em; margin: 0; }
-  .dots {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    min-height: 130px;
-    align-content: center;
-    padding: 10px;
-    border: 2px dashed var(--line);
+  /* Interactive Spotlight Tutorial Overlay & Ring */
+  .tutorial-highlight {
+    position: relative;
+    z-index: 35 !important;
+    outline: 4px solid var(--sun) !important;
+    outline-offset: 6px;
     border-radius: 18px;
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--sun) 26%, transparent), var(--shadow) !important;
+    transition: outline 0.25s ease, box-shadow 0.25s ease;
   }
-  .dot {
-    width: 26px; height: 26px;
-    border-radius: 50%;
-    background: var(--sun);
-    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.08);
-    animation: pop 0.25s ease-out;
+
+  .tutorial-dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(16px, env(safe-area-inset-bottom, 16px));
+    transform: translateX(-50%);
+    width: min(760px, calc(100vw - 24px));
+    z-index: 60;
+    background: var(--surface);
+    border: 3px solid var(--sun);
+    border-radius: 24px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    padding: clamp(16px, 3vw, 22px);
+    animation: bounceSuccess 0.3s ease;
   }
-  @keyframes pop { from { transform: scale(0.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .controls { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
-  .amount { display: flex; align-items: center; gap: 10px; justify-content: center; margin-top: 18px; color: var(--muted); font-weight: 700; }
-  .chip {
-    font: inherit; font-weight: 700;
-    border: 2px solid var(--line);
-    background: transparent;
+  .tutorial-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .tutorial-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  .tutorial-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tutorial-box {
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .tutorial-step-label {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .tutorial-step-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+  .tutorial-step-desc {
+    margin: 0 0 6px;
     color: var(--ink);
+    font-size: 0.98rem;
+  }
+  .tutorial-step-bisaya {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    font-weight: 700;
+  }
+  .tutorial-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tutorial-fab {
+    position: fixed;
+    right: 18px;
+    bottom: max(18px, env(safe-area-inset-bottom, 18px));
+    z-index: 50;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  }
+  body.tutorial-open main {
+    padding-bottom: 290px;
+  }
+
+  /* Counter */
+  .counter-display {
+    font-size: clamp(3rem, 9vw, 4.5rem);
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.1;
+    margin: 8px 0 18px;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+  .step-row { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .chip {
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.92rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--line);
     border-radius: 999px;
     padding: 4px 14px;
     cursor: pointer;
@@ -198,26 +248,30 @@
   .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
   /* Number line */
-  .line-tiles {
-    display: grid;
-    grid-template-columns: repeat(11, 1fr);
-    gap: 8px;
+  .line-wrap { overflow-x: auto; padding: 12px 4px 16px; }
+  .number-line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    min-width: 540px;
+    position: relative;
+    padding: 28px 10px 10px;
+    border-bottom: 3px solid var(--line);
   }
-  .tile {
-    font: inherit; font-weight: 800; font-size: 1.05rem;
-    aspect-ratio: 1;
-    border-radius: 12px;
-    border: 2px solid var(--line);
-    background: transparent;
-    color: var(--ink);
-    cursor: pointer;
-    font-variant-numeric: tabular-nums;
+  .tick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    z-index: 1;
+    min-width: 34px;
   }
-  .tile:hover { border-color: var(--ink); }
-  .tile.path { background: color-mix(in srgb, var(--sun) 35%, transparent); }
-  .tile.start { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .tile.target { background: var(--add); color: #fff; border-color: var(--add); }
-  .line-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 22px; }
+  .tick-bar { width: 3px; height: 14px; background: var(--muted); border-radius: 999px; }
+  .tick-label { font-weight: 800; font-size: 0.95rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tick.active .tick-bar { height: 22px; width: 5px; background: var(--sun); }
+  .tick.active .tick-label { background: var(--sun); color: var(--sun-ink); padding: 1px 8px; border-radius: 999px; }
+  .line-controls { display: flex; gap: 12px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-top: 16px; }
   .line-controls .group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   .result { margin-top: 18px; font-size: 1.4rem; font-weight: 800; min-height: 2em; text-align: center; }
 
@@ -249,13 +303,17 @@
   .question { font-size: clamp(2.4rem, 7vw, 3.6rem); font-weight: 800; text-align: center; margin: 10px 0 18px; font-variant-numeric: tabular-nums; }
   .answer-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   input[type="number"] {
-    font: inherit; font-size: 1.6rem; font-weight: 800;
-    width: 150px; text-align: center;
-    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 1.5rem;
+    font-weight: 800;
+    width: min(190px, 100%);
+    text-align: center;
+    padding: 10px 14px;
     border-radius: 14px;
     border: 2px solid var(--line);
     background: var(--bg);
     color: var(--ink);
+    font-variant-numeric: tabular-nums;
   }
   input[type="number"]:focus { border-color: var(--ink); outline: none; }
 
@@ -371,90 +429,95 @@
   .score-bar { display: flex; justify-content: space-between; color: var(--muted); font-weight: 700; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
 
   footer { margin-top: 64px; color: var(--muted); text-align: center; font-size: 0.95rem; }
-
-  @media (max-width: 760px) {
-    .hero, .counter-grid { grid-template-columns: 1fr; }
-    .line-tiles { grid-template-columns: repeat(6, 1fr); }
-    nav a { padding: 4px 8px; font-size: 0.95rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  }
 </style>
 </head>
 <body>
-
 <header>
-  <a class="logo" href="#top">Plus <em>&amp;</em> <span>Minus</span></a>
-  <nav>
+  <a class="logo" href="#practice">+ &minus; Plus &amp; Minus</a>
+  <nav class="nav-links" aria-label="Sections">
     <a href="#counter">Counter</a>
     <a href="#line">Number line</a>
     <a href="#practice">Practice</a>
+    <button class="chip" id="toggle-tutorial-btn" type="button" aria-expanded="false" aria-controls="tutorial-panel">📘 Tutorial Guide</button>
+    <button class="chip" id="theme-toggle-btn" type="button" aria-label="Toggle color theme">Theme</button>
   </nav>
 </header>
 
-<main id="top">
+<main>
+  <!-- Interactive Spotlight Tutorial Dock -->
+  <aside id="tutorial-panel" class="tutorial-dock" style="display:none;" role="dialog" aria-modal="false" aria-label="Interactive Step-by-Step System Tutorial">
+    <div class="tutorial-header">
+      <h3>📘 Interactive Tutorial Guide</h3>
+      <button class="btn ghost sm" id="close-tutorial-btn" type="button">Close ✕</button>
+    </div>
+    <div class="tutorial-pills" role="tablist" aria-label="Tutorial steps">
+      <button class="chip" type="button" data-tut-step="0" aria-pressed="true">1. Counter</button>
+      <button class="chip" type="button" data-tut-step="1" aria-pressed="false">2. Number Line</button>
+      <button class="chip" type="button" data-tut-step="2" aria-pressed="false">3. Mode &amp; Topic</button>
+      <button class="chip" type="button" data-tut-step="3" aria-pressed="false">4. Auto-Check</button>
+      <button class="chip" type="button" data-tut-step="4" aria-pressed="false">5. Rating &amp; Finish</button>
+      <button class="chip" type="button" data-tut-step="5" aria-pressed="false">6. Theme</button>
+    </div>
+    <div class="tutorial-box">
+      <div class="tutorial-step-label" id="tut-counter-label">Step 1 of 6</div>
+      <h4 class="tutorial-step-title" id="tut-title">Step 1: Visual Step Counter</h4>
+      <p class="tutorial-step-desc" id="tut-desc">Pick a step size (1, 2, 5, or 10) and click + Add or − Subtract to watch numbers grow or shrink.</p>
+      <p class="tutorial-step-bisaya" id="tut-bisaya">Bisaya: Pilia ang step size (1, 2, 5, o 10) ug i-click ang + Add o − Subtract aron makita ang pag-usab sa numero.</p>
+      <div class="tutorial-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn ghost sm" id="tut-prev-btn" type="button">&larr; Previous</button>
+          <button class="btn sm" id="tut-next-btn" type="button">Next Step &rarr;</button>
+        </div>
+        <button class="btn add sm" id="tut-try-btn" type="button">Try It Now</button>
+      </div>
+    </div>
+  </aside>
 
-  <div class="hero">
-    <div>
-      <h1>Add it.<br>Take it away.</h1>
-      <p>Build numbers one dot at a time, hop along the number line, then test yourself. Every move shows the math behind it.</p>
-      <a class="btn" href="#counter">Start counting</a>
-    </div>
-    <div class="equation-hero" aria-live="polite">
-      <div id="hero-eq"><span class="add">7</span> + <span class="add">3</span> = <span>10</span></div>
-      <small>Adding moves you up. Subtracting moves you down.</small>
-    </div>
-  </div>
+  <button class="btn tutorial-fab" id="fab-tutorial-btn" type="button" aria-controls="tutorial-panel">📘 Tutorial Guide</button>
 
   <section id="counter" aria-labelledby="counter-title">
-    <h2 id="counter-title">Dot counter</h2>
-    <p class="lead">Press the buttons to add or take away dots. Watch the total change.</p>
+    <h2 id="counter-title">Counter</h2>
+    <p class="lead">Add or subtract steps to see how numbers grow and shrink.</p>
     <div class="card">
-      <div class="counter-grid">
-        <div>
-          <div class="readout" id="count" aria-live="polite">5</div>
-          <p class="note" id="count-note"></p>
-          <div class="controls">
-            <button class="btn add" id="add-btn">+ Add</button>
-            <button class="btn sub" id="sub-btn">&minus; Take away</button>
-            <button class="btn ghost" id="reset-btn">Reset</button>
-          </div>
-          <div class="amount" role="group" aria-label="Amount to change by">
-            Change by:
-            <button class="chip" data-amt="1" aria-pressed="true">1</button>
-            <button class="chip" data-amt="2" aria-pressed="false">2</button>
-            <button class="chip" data-amt="5" aria-pressed="false">5</button>
-            <button class="chip" data-amt="10" aria-pressed="false">10</button>
-          </div>
-        </div>
-        <div>
-          <div class="dots" id="dots" aria-label="Dots showing the current number"></div>
-          <p class="note" id="last-move" style="margin-top:14px"></p>
-        </div>
+      <div class="counter-display" id="counter-val" aria-live="polite">0</div>
+      <div class="counter-controls">
+        <button class="btn sub" id="dec-btn" type="button">&minus; Subtract</button>
+        <button class="btn add" id="inc-btn" type="button">+ Add</button>
+        <button class="btn ghost" id="reset-btn" type="button">Reset</button>
+      </div>
+      <div class="step-row" role="group" aria-label="Step size">
+        <span style="color:var(--muted);font-weight:700;margin-right:4px;">Step:</span>
+        <button class="chip" type="button" data-step="1" aria-pressed="true">1</button>
+        <button class="chip" type="button" data-step="2" aria-pressed="false">2</button>
+        <button class="chip" type="button" data-step="5" aria-pressed="false">5</button>
+        <button class="chip" type="button" data-step="10" aria-pressed="false">10</button>
       </div>
     </div>
   </section>
 
   <section id="line" aria-labelledby="line-title">
     <h2 id="line-title">Number line</h2>
-    <p class="lead">Tap a starting number, pick how far to jump, then jump forward or back.</p>
+    <p class="lead">Hop forward for addition and hop backward for subtraction.</p>
     <div class="card">
-      <div class="line-tiles" id="tiles" role="group" aria-label="Number line from 0 to 20"></div>
+      <div class="line-wrap">
+        <div class="number-line" id="number-line"></div>
+      </div>
       <div class="line-controls">
         <div class="group">
-          <span style="color:var(--muted);font-weight:700">Jump by</span>
-          <button class="chip" data-jump="1" aria-pressed="true">1</button>
-          <button class="chip" data-jump="2" aria-pressed="false">2</button>
-          <button class="chip" data-jump="3" aria-pressed="false">3</button>
-          <button class="chip" data-jump="5" aria-pressed="false">5</button>
+          <label for="jump-input" style="font-weight:700;color:var(--muted);">Jump:</label>
+          <button class="chip" type="button" data-jump="1" aria-pressed="true">1</button>
+          <button class="chip" type="button" data-jump="2" aria-pressed="false">2</button>
+          <button class="chip" type="button" data-jump="3" aria-pressed="false">3</button>
+          <button class="chip" type="button" data-jump="5" aria-pressed="false">5</button>
+          <input type="number" id="jump-input" min="1" max="20" value="1" aria-label="Custom jump size" style="width:74px;font-size:1rem;padding:6px 8px;">
         </div>
         <div class="group">
-          <button class="btn add" id="jump-plus">+ Jump forward</button>
-          <button class="btn sub" id="jump-minus">&minus; Jump back</button>
+          <button class="btn add" id="hop-add" type="button">+ Hop right</button>
+          <button class="btn sub" id="hop-sub" type="button">&minus; Hop left</button>
+          <button class="btn ghost" id="hop-reset" type="button">Back to 0</button>
         </div>
       </div>
-      <div class="result" id="line-result" aria-live="polite">Tap a number to begin.</div>
+      <div class="result" id="line-result" aria-live="polite">Start at 0</div>
     </div>
   </section>
 
@@ -463,25 +526,25 @@
     <p class="lead">Choose Quiz or Exam, pick Addition, Subtraction, or Mixed, then type your answer to auto-check and auto-next!</p>
     <div class="card" id="practice-card">
       <!-- Mode & Operation Selector -->
-      <div class="quiz-setup">
+      <div class="quiz-setup" id="quiz-setup-bar">
         <div class="setup-group" role="group" aria-label="Select Mode">
           <span class="setup-label">Mode:</span>
-          <button class="chip" data-mode="quiz" aria-pressed="true">Practice Quiz</button>
-          <button class="chip" data-mode="exam" aria-pressed="false">Exam (10 Items)</button>
+          <button class="chip" type="button" data-mode="quiz" aria-pressed="true">Practice Quiz</button>
+          <button class="chip" type="button" data-mode="exam" aria-pressed="false">Exam (10 Items)</button>
         </div>
         <div class="setup-group" role="group" aria-label="Select Operation">
           <span class="setup-label">Topic:</span>
-          <button class="chip add-chip" data-op="add" aria-pressed="false">+ Addition</button>
-          <button class="chip sub-chip" data-op="sub" aria-pressed="false">&minus; Subtraction</button>
-          <button class="chip" data-op="mix" aria-pressed="true">Mixed (+ &amp; &minus;)</button>
+          <button class="chip add-chip" type="button" data-op="add" aria-pressed="false">+ Addition</button>
+          <button class="chip sub-chip" type="button" data-op="sub" aria-pressed="false">&minus; Subtraction</button>
+          <button class="chip" type="button" data-op="mix" aria-pressed="true">Mixed (+ &amp; &minus;)</button>
         </div>
       </div>
 
       <div id="quiz-active-area">
-        <div class="rating-bar">
+        <div class="rating-bar" id="rating-bar-box">
           <span style="font-weight:700;color:var(--muted)">Score Rating:</span>
           <span class="rating-badge" id="score-rating">No answers yet</span>
-          <button class="btn ghost" id="finish-now-btn" style="padding:5px 12px;font-size:0.9rem;">Rate &amp; Finish</button>
+          <button class="btn ghost" id="finish-now-btn" type="button" style="padding:5px 12px;font-size:0.9rem;">Rate &amp; Finish</button>
         </div>
 
         <div class="score-bar">
@@ -490,10 +553,10 @@
           <span id="streak">Streak: 0</span>
         </div>
         <div class="question" id="question">?</div>
-        <div class="answer-row">
+        <div class="answer-row" id="answer-row-box">
           <input type="number" id="answer" inputmode="numeric" aria-label="Your answer" placeholder="Type answer">
-          <button class="btn" id="check-btn">Check</button>
-          <button class="btn ghost" id="next-btn">Next</button>
+          <button class="btn" id="check-btn" type="button">Check</button>
+          <button class="btn ghost" id="next-btn" type="button">Next</button>
         </div>
         <div class="feedback" id="feedback" aria-live="polite"></div>
       </div>
@@ -503,138 +566,262 @@
         <div class="rating-badge" id="final-rating-badge" style="font-size:1.1rem;padding:6px 16px;margin-bottom:10px;"></div>
         <h3 id="exam-headline">Session Complete!</h3>
         <p id="exam-subtext"></p>
-        <button class="btn add" id="retake-exam-btn">Try Again</button>
+        <button class="btn add" id="retake-exam-btn" type="button">Try Again</button>
       </div>
     </div>
   </section>
 
-  <footer>Made for practice. Count, jump, and try again.</footer>
+  <footer>Plus &amp; Minus &bull; Addition and subtraction practice</footer>
 </main>
 
 <script>
-  const $ = (sel) => document.querySelector(sel);
+  const $ = (s) => document.querySelector(s);
 
-  /* ===== 1. DOT COUNTER ===== */
-  let count = 5;
-  let amount = 1;
-  const MIN = 0, MAX = 99;
-
-  function renderCounter(lastText) {
-    $('#count').textContent = count;
-
-    const dots = $('#dots');
-    dots.innerHTML = '';
-    const shown = Math.min(count, 60);
-    for (let i = 0; i < shown; i++) {
-      const d = document.createElement('span');
-      d.className = 'dot';
-      dots.appendChild(d);
-    }
-    $('#count-note').textContent = count > 60 ? `Showing 60 of ${count} dots` : '';
-
-    if (lastText) {
-      $('#last-move').textContent = lastText;
-      $('#hero-eq').textContent = lastText;
-    }
+  /* ===== THEME TOGGLE ===== */
+  const themeBtn = $('#theme-toggle-btn');
+  function syncThemeLabel() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark' ||
+      (!document.documentElement.getAttribute('data-theme') &&
+       window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeBtn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
   }
-
-  function change(sign) {
-    const before = count;
-    count = Math.max(MIN, Math.min(MAX, count + sign * amount));
-    const moved = Math.abs(count - before);
-
-    if (moved === 0) {
-      renderCounter(sign > 0 ? 'Already at the top (99).' : 'Already at zero.');
-      return;
-    }
-
-    const text = sign > 0
-      ? `${before} + ${moved} = ${count}`
-      : `${before} \u2212 ${moved} = ${count}`;
-    renderCounter(text);
-  }
-
-  $('#add-btn').addEventListener('click', () => change(1));
-  $('#sub-btn').addEventListener('click', () => change(-1));
-  $('#reset-btn').addEventListener('click', () => {
-    count = 5;
-    renderCounter('Back to 5.');
+  themeBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    const isDark = current === 'dark' ||
+      (!current && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    syncThemeLabel();
   });
+  syncThemeLabel();
 
-  document.querySelectorAll('[data-amt]').forEach(btn => {
+  /* ===== INTERACTIVE TUTORIAL GUIDE ===== */
+  const tutorialSteps = [
+    {
+      title: 'Step 1: Visual Step Counter',
+      desc: 'Select a step chip (1, 2, 5, or 10) and click + Add or − Subtract to practice counting up and down.',
+      bisaya: 'Bisaya: Pilia ang step size (1, 2, 5, o 10) unya i-click ang + Add o − Subtract aron mag-ihap pataas o paubos.',
+      target: '#counter .card',
+      tryAction: () => {
+        setTutorialOpen(false);
+        $('#counter').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#inc-btn').focus();
+      }
+    },
+    {
+      title: 'Step 2: Interactive Number Line (0–20)',
+      desc: 'Pick a jump size (1, 2, 3, 5, or custom) and click + Hop right or − Hop left to see addition and subtraction equations.',
+      bisaya: 'Bisaya: Pagpili og jump size ug i-click ang + Hop right o − Hop left aron makita ang equation sa number line.',
+      target: '#line .card',
+      tryAction: () => {
+        setTutorialOpen(false);
+        $('#line').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#hop-add').focus();
+      }
+    },
+    {
+      title: 'Step 3: Choose Mode & Math Topic',
+      desc: 'Switch between endless Practice Quiz and a 10-item Exam, then filter problems by + Addition, − Subtraction, or Mixed (+ & −).',
+      bisaya: 'Bisaya: Pilia kung Practice Quiz o Exam (10 Items), dayon pilia ang + Addition, − Subtraction, o Mixed (+ & −).',
+      target: '#quiz-setup-bar',
+      tryAction: () => {
+        setTutorialOpen(false);
+        $('#quiz-setup-bar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        document.querySelector('[data-mode="exam"]').focus();
+      }
+    },
+    {
+      title: 'Step 4: Auto-Check Answer Input',
+      desc: 'Type your answer in the box—matching answers auto-check immediately, and multi-digit entries auto-check after a 450ms pause, or press Check / Enter.',
+      bisaya: 'Bisaya: I-type lang ang imong tubag—mo-auto-check dayon kini kung sakto, o pwede sab nimo i-click ang Check o i-press ang Enter.',
+      target: '#answer-row-box',
+      tryAction: () => {
+        setTutorialOpen(false);
+        if ($('#quiz-active-area').style.display === 'none') resetSession();
+        $('#answer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#answer').focus();
+      }
+    },
+    {
+      title: 'Step 5: Live Score Rating & Finish Summary',
+      desc: 'Watch your rating badge update (Very Good, Good, Not Bad, Nice Try) and click Rate & Finish anytime—or finish 10 exam items—for your final summary.',
+      bisaya: 'Bisaya: Tan-awa ang imong live Score Rating ug i-click ang Rate & Finish bisan unsang orasa aron makita ang final summary.',
+      target: '#rating-bar-box',
+      tryAction: () => {
+        setTutorialOpen(false);
+        if ($('#quiz-active-area').style.display === 'none') resetSession();
+        $('#finish-now-btn').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $('#finish-now-btn').focus();
+      }
+    },
+    {
+      title: 'Step 6: Light & Dark Theme Switcher',
+      desc: 'Click the Theme button in the top navigation bar anytime to switch between warm Light Mode and Dark Mode.',
+      bisaya: 'Bisaya: I-click ang Theme button sa ibabaw aron magbalhin-balhin sa Light Mode ug Dark Mode.',
+      target: '#theme-toggle-btn',
+      tryAction: () => {
+        setTutorialOpen(false);
+        themeBtn.click();
+        themeBtn.focus();
+      }
+    }
+  ];
+
+  let tutIndex = 0;
+  let activeHighlightEl = null;
+
+  function clearTutorialHighlight() {
+    if (activeHighlightEl) {
+      activeHighlightEl.classList.remove('tutorial-highlight');
+      activeHighlightEl = null;
+    }
+  }
+
+  function renderTutorialStep() {
+    const item = tutorialSteps[tutIndex];
+    $('#tut-counter-label').textContent = `Step ${tutIndex + 1} of ${tutorialSteps.length}`;
+    $('#tut-title').textContent = item.title;
+    $('#tut-desc').textContent = item.desc;
+    $('#tut-bisaya').textContent = item.bisaya;
+    $('#tut-prev-btn').disabled = tutIndex === 0;
+    $('#tut-next-btn').textContent = tutIndex === tutorialSteps.length - 1 ? 'Finish Guide' : 'Next Step \u2192';
+
+    document.querySelectorAll('[data-tut-step]').forEach((btn, idx) => {
+      btn.setAttribute('aria-pressed', String(idx === tutIndex));
+    });
+
+    // Ensure quiz view is visible when highlighting inner quiz controls
+    if ((item.target === '#answer-row-box' || item.target === '#rating-bar-box') &&
+        $('#quiz-active-area').style.display === 'none') {
+      resetSession();
+    }
+
+    clearTutorialHighlight();
+    const targetEl = $(item.target);
+    if (targetEl) {
+      activeHighlightEl = targetEl;
+      targetEl.classList.add('tutorial-highlight');
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  function setTutorialOpen(open) {
+    const panel = $('#tutorial-panel');
+    const headerBtn = $('#toggle-tutorial-btn');
+    const fabBtn = $('#fab-tutorial-btn');
+
+    panel.style.display = open ? 'block' : 'none';
+    fabBtn.style.display = open ? 'none' : 'inline-block';
+    document.body.classList.toggle('tutorial-open', open);
+    headerBtn.setAttribute('aria-expanded', String(open));
+    headerBtn.setAttribute('aria-pressed', String(open));
+
+    if (open) {
+      renderTutorialStep();
+    } else {
+      clearTutorialHighlight();
+    }
+  }
+
+  $('#toggle-tutorial-btn').addEventListener('click', () => {
+    const isOpen = $('#tutorial-panel').style.display !== 'none';
+    setTutorialOpen(!isOpen);
+  });
+  $('#fab-tutorial-btn').addEventListener('click', () => setTutorialOpen(true));
+  $('#close-tutorial-btn').addEventListener('click', () => setTutorialOpen(false));
+  $('#tut-prev-btn').addEventListener('click', () => {
+    if (tutIndex > 0) {
+      tutIndex--;
+      renderTutorialStep();
+    }
+  });
+  $('#tut-next-btn').addEventListener('click', () => {
+    if (tutIndex < tutorialSteps.length - 1) {
+      tutIndex++;
+      renderTutorialStep();
+    } else {
+      setTutorialOpen(false);
+    }
+  });
+  $('#tut-try-btn').addEventListener('click', () => {
+    const stepObj = tutorialSteps[tutIndex];
+    if (stepObj && typeof stepObj.tryAction === 'function') {
+      stepObj.tryAction();
+    }
+  });
+  document.querySelectorAll('[data-tut-step]').forEach(btn => {
     btn.addEventListener('click', () => {
-      amount = Number(btn.dataset.amt);
-      document.querySelectorAll('[data-amt]').forEach(b =>
-        b.setAttribute('aria-pressed', b === btn));
+      tutIndex = Number(btn.dataset.tutStep);
+      renderTutorialStep();
     });
   });
 
-  renderCounter('Press a button to start.');
+  /* ===== 1. COUNTER ===== */
+  let count = 0, step = 1;
+  const renderCount = () => { $('#counter-val').textContent = count; };
 
+  $('#inc-btn').addEventListener('click', () => { count += step; renderCount(); });
+  $('#dec-btn').addEventListener('click', () => { count -= step; renderCount(); });
+  $('#reset-btn').addEventListener('click', () => { count = 0; renderCount(); });
 
-  /* ===== 2. NUMBER LINE ===== */
-  const LINE_MAX = 20;
-  let start = null;
-  let jump = 1;
-  const tilesEl = $('#tiles');
-
-  for (let n = 0; n <= LINE_MAX; n++) {
-    const t = document.createElement('button');
-    t.className = 'tile';
-    t.textContent = n;
-    t.setAttribute('aria-label', `Number ${n}`);
-    t.addEventListener('click', () => {
-      start = n;
-      drawLine(null);
-      $('#line-result').textContent = `Starting at ${n}. Choose a jump and direction.`;
+  document.querySelectorAll('[data-step]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      step = Number(btn.dataset.step);
+      document.querySelectorAll('[data-step]').forEach(b => b.setAttribute('aria-pressed', b === btn));
     });
-    tilesEl.appendChild(t);
-  }
+  });
 
-  function drawLine(target) {
-    const tiles = tilesEl.querySelectorAll('.tile');
-    tiles.forEach(t => t.classList.remove('start', 'target', 'path'));
-    if (start === null) return;
+  /* ===== 2. NUMBER LINE (0..20) ===== */
+  const MAX = 20;
+  let pos = 0, jump = 1;
+  const lineEl = $('#number-line');
 
-    tiles[start].classList.add('start');
-    if (target !== null) {
-      const lo = Math.min(start, target);
-      const hi = Math.max(start, target);
-      for (let i = lo + 1; i < hi; i++) tiles[i].classList.add('path');
-      tiles[target].classList.add('target');
+  function buildLine() {
+    lineEl.innerHTML = '';
+    for (let i = 0; i <= MAX; i++) {
+      const tick = document.createElement('div');
+      tick.className = 'tick' + (i === pos ? ' active' : '');
+      tick.dataset.val = i;
+      tick.innerHTML = `<span class="tick-bar"></span><span class="tick-label">${i}</span>`;
+      lineEl.appendChild(tick);
     }
   }
 
-  function doJump(sign) {
-    if (start === null) {
-      $('#line-result').textContent = 'Tap a starting number first.';
-      return;
-    }
-    const target = start + sign * jump;
-    if (target < 0 || target > LINE_MAX) {
-      drawLine(null);
-      $('#line-result').textContent =
-        `That jump goes off the line (0 to ${LINE_MAX}). Try a smaller jump.`;
-      return;
-    }
-    drawLine(target);
-    $('#line-result').textContent = sign > 0
-      ? `${start} + ${jump} = ${target}`
-      : `${start} \u2212 ${jump} = ${target}`;
-    start = target;
+  function setPos(next, text) {
+    pos = Math.max(0, Math.min(MAX, next));
+    lineEl.querySelectorAll('.tick').forEach(t => t.classList.toggle('active', Number(t.dataset.val) === pos));
+    $('#line-result').textContent = text;
   }
 
-  $('#jump-plus').addEventListener('click', () => doJump(1));
-  $('#jump-minus').addEventListener('click', () => doJump(-1));
+  function currentJump() {
+    const val = Number($('#jump-input').value);
+    return val > 0 ? Math.min(MAX, Math.floor(val)) : jump;
+  }
 
   document.querySelectorAll('[data-jump]').forEach(btn => {
     btn.addEventListener('click', () => {
       jump = Number(btn.dataset.jump);
-      document.querySelectorAll('[data-jump]').forEach(b =>
-        b.setAttribute('aria-pressed', b === btn));
+      $('#jump-input').value = jump;
+      document.querySelectorAll('[data-jump]').forEach(b => b.setAttribute('aria-pressed', b === btn));
     });
   });
 
+  $('#jump-input').addEventListener('input', () => {
+    document.querySelectorAll('[data-jump]').forEach(b => b.setAttribute('aria-pressed', 'false'));
+  });
+
+  $('#hop-add').addEventListener('click', () => {
+    const j = currentJump(), prev = pos;
+    setPos(pos + j, `${prev} + ${j} = ${Math.min(MAX, prev + j)}`);
+  });
+
+  $('#hop-sub').addEventListener('click', () => {
+    const j = currentJump(), prev = pos;
+    setPos(pos - j, `${prev} \u2212 ${j} = ${Math.max(0, prev - j)}`);
+  });
+
+  $('#hop-reset').addEventListener('click', () => setPos(0, 'Back at 0'));
+
+  buildLine();
 
   /* ===== 3. PRACTICE QUIZ & EXAM ===== */
   let score = 0, total = 0, streak = 0;
@@ -768,10 +955,11 @@
       b = rand(0, 10);
       answer = a + b;
     } else {
-      a = rand(0, 20);
+      a = rand(0, 10);
       b = rand(0, a);
       answer = a - b;
     }
+
     current = { a, b, op, answer };
     answered = false;
 
@@ -801,6 +989,7 @@
     const fb = $('#feedback');
     const userNum = Number(rawVal);
     const isCorrect = userNum === current.answer;
+    const sym = current.op === '+' ? '+' : '\u2212';
 
     if (isCorrect) {
       score++;
@@ -813,7 +1002,6 @@
       spawnConfetti();
     } else {
       streak = 0;
-      const sym = current.op === '+' ? '+' : '\u2212';
       fb.textContent = `❌ Wrong! Nice try, try again! (${current.a} ${sym} ${current.b} = ${current.answer}) — Next...`;
       fb.className = 'feedback bad';
       triggerCardFlash('bad');
